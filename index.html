@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loci Space · a place for remote teams</title>
+<meta name="description" content="A pixel-art space where your remote team works side by side. See who's at their desk, walk over, and step into a room to talk: no meeting links, no scheduling.">
+<meta property="og:title" content="Loci Space">
+<meta property="og:description" content="A pixel-art space where your remote team works side by side. See who's at their desk, walk over, and step into a room to talk: no meeting links, no scheduling.">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2c2a35" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="images/logo.png">
+<link rel="apple-touch-icon" href="images/logo.png">
+<style>
+@font-face{font-family:'Archivo Black';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/archivo-black-400.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-400.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-mono-600.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/ibm-plex-mono-700.woff2) format('woff2')}
+:root{--bg:#f6f1e7;--text:#1f1d24;--dim:#5f586a;--dots:#d8ccb6;--line:#1f1d24;--paper:#ffffff;--ink:#1f1d24;--titleShadow:#ff5fa2;--sloganShadow:#ffd23f;--blotA:rgba(255,210,63,0.55);--blotB:rgba(47,111,220,0.16);--mark1:#e0367f;--mark2:#0d7f7b;--mark3:#2f6fdc;--mark4:#e8622a;color-scheme:light dark}
+@media (prefers-color-scheme: dark){:root{--bg:#2c2a35;--text:#f3eee4;--dim:#a8a1b5;--dots:#3a3744;--line:#4d4958;--paper:#f3eee4;--ink:#15141a;--titleShadow:#b02a68;--sloganShadow:#2f6fdc;--blotA:rgba(91,140,255,0.14);--blotB:rgba(255,111,174,0.10);--mark1:#ff6fae;--mark2:#2cc4bf;--mark3:#7fa3ff;--mark4:#ff8a50}}
+html{background:var(--bg)}
+body{margin:0}
+a{color:inherit;text-decoration-style:dashed;text-underline-offset:4px}
+a:hover{text-decoration-style:solid}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:28px 0}
+.brand{display:flex;align-items:center;gap:16px;text-decoration:none}
+.brand svg{width:clamp(44px,4.4vw,58px);height:clamp(44px,4.4vw,58px);color:var(--text)}
+.brand span{font-family:'Archivo Black',sans-serif;font-size:clamp(28px,3.1vw,40px);line-height:1;letter-spacing:0.01em;text-shadow:4px 4px 0 var(--titleShadow)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-size:15px}
+header.stuck{position:fixed;z-index:10;top:0;left:0;right:0;flex-wrap:nowrap;padding:10px max(24px,calc((100% - 1152px) / 2));background:var(--bg);border-bottom:2px solid var(--ink);box-shadow:0 4px 0 #ffd23f;animation:drop .18s ease-out}
+header.stuck .brand{gap:12px}
+header.stuck .brand svg{width:36px;height:36px}
+header.stuck .brand span{font-size:24px;text-shadow:3px 3px 0 var(--titleShadow)}
+@keyframes drop{from{transform:translateY(-100%)}}
+@media (prefers-reduced-motion: reduce){header.stuck{animation:none}}
+@media (max-width: 640px){header.stuck .brand span{display:none}header.stuck nav{gap:14px;font-size:13px}}
+section{scroll-margin-top:72px}
+nav a{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none}
+nav a .kbd{margin:0;font-size:14px;line-height:20px;padding:0 4px}
+nav a:hover .kbd{background:#ffd23f;color:#1f1d24}
+nav a:active .kbd,nav a .kbd.down{translate:2px 2px;box-shadow:none}
+.kbd{display:inline-block;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px;line-height:16px;padding:0 3px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:2px 2px 0 #ff5fa2;transform:rotate(-3deg);margin-right:4px}
+.kbd.y{box-shadow:2px 2px 0 #ffd23f;transform:rotate(2deg)}
+.kbd.t{box-shadow:2px 2px 0 #0fa3a0;transform:rotate(-2deg)}
+.kbd.b{box-shadow:2px 2px 0 #2f6fdc;transform:rotate(3deg)}
+.pixel{image-rendering:pixelated}
+.who{position:absolute;aspect-ratio:1/2}
+.tag{position:absolute;bottom:74%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;white-space:nowrap;background:#ffffff;color:#1f1d24;border:1.5px solid #1f1d24;padding:0 5px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11px;line-height:16px}
+.dot{width:7px;height:7px;border-radius:50%;flex:none}
+.dot.on{background:#2fa84f;border:1px solid #1d7436}
+.dot.away{background:#ffd23f;border:1px solid #b08a12}
+.bubble{position:absolute;bottom:calc(74% + 24px);left:50%;transform:translateX(-50%);background:#ffffff;border:1.5px solid #1f1d24;box-shadow:2px 2px 0 #ff5fa2;padding:3px;line-height:0}
+.mini .tag{font-size:8px;line-height:11px;padding:0 3px;gap:3px;border-width:1px}
+.mini .dot{width:5px;height:5px}
+.mini .bubble{bottom:calc(74% + 15px);padding:1px;border-width:1px;box-shadow:1.5px 1.5px 0 #ff5fa2}
+.card{position:relative;aspect-ratio:4/3;background:#f3eee4;border:2px solid #15141a;overflow:hidden}
+.card>img.cam{width:100%;height:100%;object-fit:cover;display:block}
+.name{position:absolute;left:8px;bottom:8px;background:#ffffff;color:#1f1d24;border:1.5px solid #1f1d24;padding:1px 7px;font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:18px}
+.muted{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;background:#e8622a;border:1.5px solid #15141a;display:flex;align-items:center;justify-content:center}
+.sticker{position:relative;background:#ffffff;border:2px solid #1f1d24;display:flex;align-items:center;justify-content:center;aspect-ratio:1/1}
+.sticker>img{width:58%;height:auto}
+.sticker>.kbd{position:absolute;right:-8px;bottom:-8px;margin:0;font-size:11px;line-height:15px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><symbol id="logo" viewBox="8.1 8.1 83.39 83.39"><g fill="#0fa3a0"><circle cx="10" cy="60" r="1.9"/><circle cx="20" cy="30" r="2.51"/><circle cx="20" cy="40" r="2.8"/><circle cx="20" cy="50" r="2.83"/><circle cx="20" cy="60" r="2.59"/><circle cx="20" cy="70" r="2.15"/><circle cx="20" cy="80" r="1.59"/><circle cx="20" cy="90" r="0.97"/><circle cx="30" cy="20" r="2.51"/><circle cx="30" cy="30" r="3.1"/><circle cx="30" cy="40" r="3.52"/><circle cx="30" cy="50" r="3.56"/><circle cx="30" cy="60" r="3.21"/><circle cx="30" cy="70" r="2.64"/><circle cx="30" cy="80" r="1.98"/><circle cx="30" cy="90" r="1.29"/><circle cx="40" cy="20" r="2.8"/><circle cx="40" cy="30" r="3.52"/><circle cx="40" cy="40" r="4.16"/><circle cx="40" cy="50" r="4.26"/><circle cx="40" cy="60" r="3.66"/><circle cx="40" cy="70" r="2.94"/><circle cx="40" cy="80" r="2.21"/><circle cx="40" cy="90" r="1.47"/><circle cx="50" cy="20" r="2.83"/><circle cx="50" cy="30" r="3.56"/><circle cx="50" cy="40" r="4.26"/><circle cx="50" cy="50" r="4.38"/><circle cx="50" cy="60" r="3.71"/><circle cx="50" cy="70" r="2.98"/><circle cx="50" cy="80" r="2.23"/><circle cx="50" cy="90" r="1.49"/><circle cx="60" cy="10" r="1.9"/><circle cx="60" cy="20" r="2.59"/><circle cx="60" cy="30" r="3.21"/><circle cx="60" cy="40" r="3.66"/><circle cx="60" cy="50" r="3.71"/><circle cx="60" cy="60" r="3.32"/><circle cx="60" cy="70" r="2.72"/><circle cx="60" cy="80" r="2.04"/><circle cx="60" cy="90" r="1.34"/><circle cx="70" cy="20" r="2.15"/><circle cx="70" cy="30" r="2.64"/><circle cx="70" cy="40" r="2.94"/><circle cx="70" cy="50" r="2.98"/><circle cx="70" cy="60" r="2.72"/><circle cx="70" cy="70" r="2.25"/><circle cx="70" cy="80" r="1.68"/><circle cx="70" cy="90" r="1.04"/><circle cx="80" cy="20" r="1.59"/><circle cx="80" cy="30" r="1.98"/><circle cx="80" cy="40" r="2.21"/><circle cx="80" cy="50" r="2.23"/><circle cx="80" cy="60" r="2.04"/><circle cx="80" cy="70" r="1.68"/><circle cx="80" cy="80" r="1.19"/><circle cx="90" cy="20" r="0.97"/><circle cx="90" cy="30" r="1.29"/><circle cx="90" cy="40" r="1.47"/><circle cx="90" cy="50" r="1.49"/><circle cx="90" cy="60" r="1.34"/><circle cx="90" cy="70" r="1.04"/></g><circle cx="50" cy="40" r="9.75" fill="currentColor"/><circle cx="50" cy="40" r="6.25" fill="#ff5fa2"/><circle cx="70" cy="60" r="9.75" fill="currentColor"/><circle cx="70" cy="60" r="6.25" fill="#ffd23f"/><circle cx="40" cy="70" r="9.75" fill="currentColor"/><circle cx="40" cy="70" r="6.25" fill="#2f6fdc"/></symbol></svg>
+<div style="position: relative; overflow: hidden; min-height: 100vh; background-color: var(--bg); background-image: radial-gradient(circle, var(--dots) 1.3px, transparent 1.6px); background-size: 16px 16px; color: var(--text); font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 17px; line-height: 1.6">
+
+<div aria-hidden="true" style="position: absolute; width: 620px; height: 620px; border-radius: 50%; background: var(--blotA); top: -220px; right: -180px"></div>
+<div aria-hidden="true" style="position: absolute; width: 520px; height: 520px; border-radius: 50%; background: var(--blotB); top: 1500px; left: -260px"></div>
+<div aria-hidden="true" style="position: absolute; width: 460px; height: 460px; border-radius: 50%; background: var(--blotA); bottom: 380px; right: -200px"></div>
+
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 0 24px">
+
+<div id="header-slot">
+<header>
+<a href="#top" class="brand">
+<svg aria-hidden="true"><use href="#logo" width="100%" height="100%"/></svg>
+<span>Loci Space</span>
+</a>
+<nav aria-label="Main">
+<a href="#how" aria-keyshortcuts="h"><span class="kbd" aria-hidden="true">H</span>how it works</a>
+<a href="#why" aria-keyshortcuts="w"><span class="kbd t" aria-hidden="true">W</span>why loci space</a>
+</nav>
+</header>
+</div>
+
+<section style="display: flex; flex-wrap: wrap; align-items: center; gap: 64px; padding: 56px 0 96px">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 28px">
+<span style="display: inline-block; transform: rotate(-2deg); background: #ffd23f; color: #1f1d24; border: 2px solid #1f1d24; box-shadow: 4px 4px 0 #ff5fa2; padding: 4px 12px; font-weight: 700; font-size: 15px">a place for remote teams</span>
+<h1 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: clamp(38px, 4vw, 50px); line-height: 1.06; text-wrap: balance; letter-spacing: -0.01em; text-shadow: 4px 4px 0 var(--titleShadow)">Closer than a&nbsp;video&nbsp;call.<br>Smoother than a&nbsp;meeting.</h1>
+<p style="margin: 0; max-width: 34em; font-size: 18px; color: var(--dim)">A pixel-art space where your team works side by side. See who's at their desk, walk over, and step into a room to talk: no meeting links, no scheduling. A light, native app for the Mac.</p>
+</div>
+
+<div style="flex: 1 1 500px; min-width: 0; display: flex; justify-content: center">
+<div style="position: relative; width: 100%; max-width: 640px; padding: 22px 26px 30px 12px">
+<div class="mini" style="position: relative; transform: rotate(1.4deg); border: 3px solid var(--ink); box-shadow: 12px 12px 0 #e8622a; background: #1f1d24; line-height: 0">
+<img class="pixel" src="images/map-headquarters-people.png" alt="The Headquarters map of Loci Space with people at their desks and two of them talking in the meeting room" style="width: 100%; height: auto; display: block">
+<div class="who" style="left: 25%; top: 23.3%; width: 3.571%"></div>
+<div class="who" style="left: 32.37%; top: 50.57%; width: 3.571%"><span class="tag" style="box-shadow: 2px 2px 0 #2f6fdc"><span class="dot away"></span>Elia</span></div>
+<div class="who" style="left: 51.79%; top: 39.77%; width: 3.571%"><span class="tag" style="box-shadow: 2px 2px 0 #ffd23f"><span class="dot on"></span>Carla</span></div>
+<div class="who" style="left: 22.32%; top: 75.28%; width: 3.571%"></div>
+<div class="who" style="left: 60.27%; top: 26.99%; width: 3.571%"><span class="tag" style="box-shadow: 2px 2px 0 #0fa3a0"><span class="dot on"></span>Ada</span><span class="bubble"><img src="images/emoji/heart.png" alt="" style="width: 9px; height: 9px"></span></div>
+<div class="who" style="left: 89.73%; top: 26.99%; width: 3.571%"><span class="tag" style="box-shadow: 2px 2px 0 #ff5fa2"><span class="dot on"></span>Bruno</span><span class="bubble" style="padding: 1px 3px; line-height: 7px; font-size: 7px; font-weight: 700; color: #1f1d24; letter-spacing: 0.5px">•••</span></div>
+</div>
+<span style="position: absolute; top: 4px; right: 10%; transform: rotate(-3deg); background: #ffd23f; color: #1f1d24; border: 2px solid #1f1d24; box-shadow: 3px 3px 0 #ff5fa2; padding: 2px 10px; font-weight: 700; font-size: 14px">meeting room | 2</span>
+</div>
+</div>
+</section>
+
+<section id="how" style="padding: 48px 0 32px; display: flex; flex-direction: column; gap: 96px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<h2 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; text-shadow: 3px 3px 0 var(--titleShadow)">How it works</h2>
+<p style="margin: 0; color: var(--dim); font-size: 18px">Everything happens where your people already are: on the map.</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; justify-content: center">
+<div style="position: relative; width: 100%; max-width: 400px; transform: rotate(-1.2deg); border: 3px solid var(--ink); box-shadow: 10px 10px 0 #ff5fa2; background: #1f1d24; line-height: 0">
+<img class="pixel" src="images/map-cubicles-people.png" alt="The Cubicles map with five people: three at their desks, one away, one walking" style="width: 100%; height: auto; display: block">
+<div class="who" style="left: 43.75%; top: 23.3%; width: 6.25%"><span class="tag" style="box-shadow: 2px 2px 0 #0fa3a0"><span class="dot on"></span>Gaia</span></div>
+<div class="who" style="left: 56.64%; top: 50.57%; width: 6.25%"><span class="tag" style="box-shadow: 2px 2px 0 #2f6fdc"><span class="dot away"></span>Elia</span></div>
+<div class="who" style="left: 78.1%; top: 36.9%; width: 6.25%"><span class="tag" style="box-shadow: 2px 2px 0 #ffd23f"><span class="dot on"></span>Carla</span><span class="bubble"><img src="images/emoji/wave.png" alt="" style="width: 20px; height: 20px"></span></div>
+<div class="who" style="left: 11.7%; top: 36.9%; width: 6.25%"><span class="tag" style="box-shadow: 2px 2px 0 #ff5fa2"><span class="dot on"></span>Bruno</span></div>
+<div class="who" style="left: 39.06%; top: 75.28%; width: 6.25%"><span class="tag" style="box-shadow: 2px 2px 0 #0fa3a0"><span class="dot on"></span>Dario</span></div>
+</div>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 40px; line-height: 1; color: var(--mark1)">01</span>
+<h3 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: 28px; line-height: 1.15">Your team on one map</h3>
+<p style="margin: 0; color: var(--dim)">Everyone has an avatar and a desk. A green dot says someone is at their computer, a yellow one that they stepped away. Want to talk? Walk over.</p>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 56px">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 40px; line-height: 1; color: var(--mark2)">02</span>
+<h3 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: 28px; line-height: 1.15">Step into a room to talk</h3>
+<p style="margin: 0; color: var(--dim)">Rooms are drawn on the map, like meeting rooms in an office. Walk in and you hear everyone inside; walk out and you're gone. Turn the camera on when you want to see faces; without it, your avatar takes the card.</p>
+<p style="margin: 0; font-size: 14px; color: var(--dim)"><span class="kbd">M</span> microphone <span class="kbd y" style="margin-left: 12px">V</span> camera <span class="kbd t" style="margin-left: 12px">L</span> layout</p>
+</div>
+<div style="flex: 1 1 560px; min-width: 0">
+<div style="transform: rotate(0.8deg); border: 3px solid var(--ink); box-shadow: 10px 10px 0 #ffd23f; line-height: 0">
+<img src="images/room-grid.jpg" alt="A call in the lounge, in the grid layout: Ada, Bruno and Carla with their cameras on, Bruno speaking, Carla muted, and Dario's avatar with his camera off" style="width: 100%; height: auto; display: block">
+</div>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 560px; min-width: 0">
+<div style="transform: rotate(-0.8deg); border: 3px solid var(--ink); box-shadow: 10px 10px 0 #0fa3a0; line-height: 0">
+<img src="images/screen-pointers.jpg" alt="Watching Bruno's screen in Loci Space: he shares a task board while Carla and Dario point at two of its cards" style="width: 100%; height: auto; display: block">
+</div>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 40px; line-height: 1; color: var(--mark3)">03</span>
+<h3 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: 28px; line-height: 1.15">Share your screen, and let them point</h3>
+<p style="margin: 0; color: var(--dim)">Share a whole screen or one window. Whoever watches can point and click on it, and you see their arrows on your real screen, right where they mean. The rest stays out of your way: a thin frame, a small tab on the edge, and the app you're presenting never loses the focus.</p>
+<p style="margin: 0; font-size: 14px; color: var(--dim)"><span class="kbd t">S</span> share your screen <span class="kbd b" style="margin-left: 12px">F</span> full screen</p>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 56px">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: 40px; line-height: 1; color: var(--mark4)">04</span>
+<h3 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: 28px; line-height: 1.15">React without interrupting</h3>
+<p style="margin: 0; color: var(--dim)">Say yes, applaud or ask a question without taking the floor. Reactions rise over the cards, over a shared screen, even on the presenter's real screen, and pop up above your avatar for the whole space.</p>
+<p style="margin: 0; font-size: 14px; color: var(--dim)"><span class="kbd y">E</span> reactions <span class="kbd" style="margin-left: 12px">1</span>…<span class="kbd" style="margin-left: 4px">9</span> send one</p>
+</div>
+<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 36px">
+<div class="card" style="flex: 1 1 300px; box-shadow: 8px 8px 0 #2f6fdc; transform: rotate(1deg)">
+<img class="cam" src="images/elia.jpg" alt="Elia smiling at the camera, with reactions rising over his card" style="object-position: 50% 50%">
+<span class="name">Elia</span>
+<img src="images/emoji/heart.png" alt="" style="position: absolute; right: 14%; bottom: 10%; width: 34px; height: 34px">
+<img src="images/emoji/applause.png" alt="" style="position: absolute; right: 6%; bottom: 28%; width: 34px; height: 34px; opacity: 0.85">
+<img src="images/emoji/party.png" alt="" style="position: absolute; right: 16%; bottom: 46%; width: 34px; height: 34px; opacity: 0.45">
+</div>
+<div style="flex: 0 1 220px; min-width: 180px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; transform: rotate(-1.5deg)">
+<div class="sticker" style="box-shadow: 3px 3px 0 #ff5fa2"><img src="images/emoji/wave.png" alt="wave"><span class="kbd">1</span></div>
+<div class="sticker" style="box-shadow: 3px 3px 0 #ffd23f"><img src="images/emoji/thumbs-up.png" alt="thumbs up"><span class="kbd">2</span></div>
+<div class="sticker" style="box-shadow: 3px 3px 0 #0fa3a0"><img src="images/emoji/thumbs-down.png" alt="thumbs down"><span class="kbd">3</span></div>
+<div class="sticker" style="box-shadow: 3px 3px 0 #2f6fdc"><img src="images/emoji/question.png" alt="question"><span class="kbd">4</span></div>
+<div class="sticker" style="box-shadow: 3px 3px 0 #ff5fa2; background: #ffd23f"><img src="images/emoji/applause.png" alt="applause"><span class="kbd">5</span></div>
+<div class="sticker" style="box-shadow: 3px 3px 0 #ffd23f"><img src="images/emoji/heart.png" alt="heart"><span class="kbd">6</span></div>
+<div class="sticker" style="box-shadow: 3px 3px 0 #0fa3a0"><img src="images/emoji/laughter.png" alt="laughter"><span class="kbd">7</span></div>
+<div class="sticker" style="box-shadow: 3px 3px 0 #2f6fdc"><img src="images/emoji/surprise.png" alt="surprise"><span class="kbd">8</span></div>
+<div class="sticker" style="box-shadow: 3px 3px 0 #ff5fa2"><img src="images/emoji/party.png" alt="party"><span class="kbd">9</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="why" style="padding: 104px 0 40px; display: flex; flex-direction: column; gap: 40px">
+<h2 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; text-shadow: 3px 3px 0 var(--titleShadow)">Why Loci Space</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 10px; background: var(--paper); color: #1f1d24; border: 2px solid var(--ink); box-shadow: 6px 6px 0 #ff5fa2; padding: 20px; transform: rotate(-1deg)">
+<img src="images/emoji/house.png" alt="" style="width: 36px; height: 36px">
+<h3 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: 20px">A home for your team</h3>
+<p style="margin: 0; font-size: 15px; color: #4f4858">Every day you come into the same place as your colleagues. Working remotely stops feeling like working alone.</p>
+</div>
+<div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 10px; background: var(--paper); color: #1f1d24; border: 2px solid var(--ink); box-shadow: 6px 6px 0 #ffd23f; padding: 20px; transform: rotate(1.2deg)">
+<img src="images/emoji/surfer.png" alt="" style="width: 36px; height: 36px">
+<h3 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: 20px">Fits your flow</h3>
+<p style="margin: 0; font-size: 15px; color: #4f4858">A question is a few steps away, not a calendar invite. Talk, then get back to work: the app stays out of your way and never steals the focus.</p>
+</div>
+<div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 10px; background: var(--paper); color: #1f1d24; border: 2px solid var(--ink); box-shadow: 6px 6px 0 #2f6fdc; padding: 20px; transform: rotate(-0.6deg)">
+<img src="images/emoji/handshake.png" alt="" style="width: 36px; height: 36px">
+<h3 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: 20px">Collaborate, for real</h3>
+<p style="margin: 0; font-size: 15px; color: #4f4858">From a quick question to a whole afternoon on the same problem: you talk, show, get your hands on the same thing and figure it out together.</p>
+</div>
+<div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 10px; background: var(--paper); color: #1f1d24; border: 2px solid var(--ink); box-shadow: 6px 6px 0 #0fa3a0; padding: 20px; transform: rotate(0.8deg)">
+<div style="display: flex; align-items: flex-start; justify-content: space-between"><img src="images/emoji/books.png" alt="" style="width: 36px; height: 36px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; background: #ffd23f; color: #1f1d24; border: 1.5px solid #1f1d24; padding: 2px 8px; transform: rotate(3deg)">coming</span></div>
+<h3 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: 20px">Knowledge with an address</h3>
+<p style="margin: 0; font-size: 15px; color: #4f4858">What your team chooses to keep lives in your space, not scattered across chats and docs. Ask for it from anywhere in the space.</p>
+</div>
+</div>
+<div style="display: flex; align-items: center; flex-wrap: wrap; gap: 18px; background: var(--paper); color: #1f1d24; border: 2px solid var(--ink); box-shadow: 6px 6px 0 #2f6fdc; padding: 18px 24px; transform: rotate(-0.3deg)">
+<img src="images/emoji/lock.png" alt="" style="width: 36px; height: 36px; flex: none">
+<p style="margin: 0; flex: 1 1 320px; min-width: 0; font-size: 16px"><span style="font-family: 'Archivo Black', sans-serif">Your knowledge, your place.</span> Your team decides what to keep and where it lives. Nothing is recorded unless you turn it on, and nothing tracks what you do.</p>
+</div>
+<div style="margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px 72px">
+<div style="flex: 1 1 520px; min-width: 0; max-width: 720px; display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: clamp(24px, 3vw, 32px); line-height: 1.15; text-shadow: 2px 2px 0 var(--titleShadow)">About the name</h3>
+<p style="margin: 0; font-size: 18px"><em>Loci</em> is Latin for <em>places</em>. The method of loci is the ancient art of remembering by tying things to places: you walk through a room in your mind and find what you left there.</p>
+<p style="margin: 0; color: var(--dim)">We think a remote team deserves a place too. Not another tab with a meeting link, but a place you share every day, where working together comes as naturally as in the same room.</p>
+</div>
+<div style="flex: 1 1 280px; min-width: 0; display: flex; justify-content: center">
+<p style="margin: 0; transform: rotate(-4deg); font-family: 'Archivo Black', sans-serif; font-size: clamp(28px, 2.8vw, 34px); line-height: 1.2; text-shadow: 3px 3px 0 var(--sloganShadow)">Every place<br>has a spirit.<br>This one is<br>your team's.</p>
+</div>
+</div>
+</section>
+
+<section id="maps" style="padding: 104px 0 96px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<h2 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; text-shadow: 3px 3px 0 var(--titleShadow)">Pick a map</h2>
+<p style="margin: 0; color: var(--dim); font-size: 18px">Every space starts from a map, and you pick it when you make the space.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 40px">
+<figure style="margin: 0; flex: 1 1 300px; min-width: 0; max-width: 448px; display: flex; flex-direction: column; gap: 14px">
+<div style="transform: rotate(-1deg); border: 3px solid var(--ink); box-shadow: 8px 8px 0 #e8622a; line-height: 0"><img class="pixel" src="images/map-headquarters.png" alt="Headquarters map" style="width: 100%; height: auto; display: block"></div>
+<figcaption style="font-size: 14px; color: var(--dim)">headquarters</figcaption>
+</figure>
+<figure style="margin: 0; flex: 1 1 200px; min-width: 0; max-width: 256px; display: flex; flex-direction: column; gap: 14px">
+<div style="transform: rotate(1.2deg); border: 3px solid var(--ink); box-shadow: 8px 8px 0 #0fa3a0; line-height: 0"><img class="pixel" src="images/map-cubicles.png" alt="Cubicles map" style="width: 100%; height: auto; display: block"></div>
+<figcaption style="font-size: 14px; color: var(--dim)">cubicles</figcaption>
+</figure>
+<figure style="margin: 0; flex: 1 1 200px; min-width: 0; max-width: 288px; display: flex; flex-direction: column; gap: 14px">
+<div style="transform: rotate(-0.6deg); border: 3px solid var(--ink); box-shadow: 8px 8px 0 #ff5fa2; line-height: 0"><img class="pixel" src="images/map-ice-cream-shop.png" alt="Ice cream shop map" style="width: 100%; height: auto; display: block"></div>
+<figcaption style="font-size: 14px; color: var(--dim)">ice cream shop</figcaption>
+</figure>
+<figure style="margin: 0; flex: 1 1 200px; min-width: 0; max-width: 256px; display: flex; flex-direction: column; gap: 14px">
+<div style="transform: rotate(1deg); aspect-ratio: 192 / 176; box-sizing: border-box; border: 3px dashed var(--dim); display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; font-family: 'Archivo Black', sans-serif; font-size: 22px; line-height: 1.15; color: var(--text)">and more to come</div>
+<figcaption style="font-size: 14px; color: var(--dim)">new maps</figcaption>
+</figure>
+</div>
+</section>
+
+<footer style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 28px 0 40px; border-top: 2px solid var(--line); font-size: 14px; color: var(--dim)">
+<span style="display: flex; align-items: center; gap: 10px">
+<svg aria-hidden="true" style="width: 26px; height: 26px; color: var(--text)"><use href="#logo" width="100%" height="100%"/></svg>
+<span style="font-family: 'Archivo Black', sans-serif; color: var(--text)">Loci Space</span>
+</span>
+<span>Pixel art by LimeZu · Emoji by Noto · Photos from Unsplash · Archivo Black and IBM Plex Mono</span>
+</footer>
+
+</div>
+</div>
+<script>
+const header = document.querySelector("header");
+const slot = document.getElementById("header-slot");
+new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) slot.style.height = slot.offsetHeight + "px";
+  header.classList.toggle("stuck", !entry.isIntersecting);
+  if (entry.isIntersecting) slot.style.height = "";
+}).observe(slot);
+for (const link of document.querySelectorAll("nav a[aria-keyshortcuts]")) {
+  const cap = link.querySelector(".kbd");
+  const pressed = (event) => event.key.toLowerCase() === link.getAttribute("aria-keyshortcuts")
+    && !event.metaKey && !event.ctrlKey && !event.altKey;
+  addEventListener("keydown", (event) => {
+    if (!pressed(event) || event.repeat) return;
+    cap.classList.add("down");
+    link.click();
+  });
+  addEventListener("keyup", (event) => { if (pressed(event)) cap.classList.remove("down"); });
+}
+</script>
+</body>
+</html>
