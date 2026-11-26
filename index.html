@@ -41,12 +41,12 @@ header.stuck .brand svg{width:36px;height:36px}
 header.stuck .brand span{font-size:24px;text-shadow:3px 3px 0 var(--titleShadow)}
 @keyframes drop{from{transform:translateY(-100%)}}
 @media (prefers-reduced-motion: reduce){header.stuck{animation:none}}
-@media (max-width: 640px){header.stuck .brand span{display:none}header.stuck nav{gap:14px;font-size:13px}}
 section{scroll-margin-top:72px}
 nav a{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none}
 nav a .kbd{margin:0;font-size:14px;line-height:20px;padding:0 4px}
 nav a:hover .kbd{background:#ffd23f;color:#1f1d24}
 nav a:active .kbd,nav a .kbd.down{translate:2px 2px;box-shadow:none}
+@media (max-width: 640px){header.stuck{padding:10px 16px}header.stuck .brand span{display:none}header.stuck nav{gap:12px;font-size:12px}nav a{gap:6px}nav a .kbd{font-size:12px;line-height:16px}}
 .kbd{display:inline-block;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px;line-height:16px;padding:0 3px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:2px 2px 0 #ff5fa2;transform:rotate(-3deg);margin-right:4px}
 .kbd.y{box-shadow:2px 2px 0 #ffd23f;transform:rotate(2deg)}
 .kbd.t{box-shadow:2px 2px 0 #0fa3a0;transform:rotate(-2deg)}
